@@ -1,6 +1,10 @@
 const mongoose = require('mongoose'); 
 
-const mongoURL = process.env.MONGODB_URL_LOCAL
+// Connection for local MongoDB Server
+// const mongoURL = process.env.MONGODB_URL
+
+// Connection for Remote MongoDB Atlas Server
+const mongoURL = process.env.MONGODB_URL
 
 mongoose.connect(mongoURL);
 

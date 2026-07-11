@@ -4,7 +4,7 @@ const User     = require('../models/User');
 
 const seedAdmin = async () => {
     try {
-        await mongoose.connect(process.env.MONGODB_URL_LOCAL);
+        await mongoose.connect(process.env.MONGODB_URL);
         console.log('DB Connected');
 
         const admin = await User.create({
