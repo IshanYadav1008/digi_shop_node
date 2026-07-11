@@ -6,9 +6,13 @@ const cors    = require('cors');
 const db      = require('./src/config/db');
 const PORT    = process.env.PORT || 3000
 
+// app.use(cors({
+//   origin: 'http://localhost:5173'
+// }));
+
 app.use(cors({
-  origin: 'http://localhost:5173'
-}));
+  origin: 'https://digi-shop-react.vercel.app' 
+}))
 
 const logRequest = (req, res, next) => {
     console.log(`[${new Date().toLocaleString()}] ${req.method} ${req.path}`);
