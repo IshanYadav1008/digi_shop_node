@@ -1,8 +1,11 @@
 const Product = require('../models/Product');
+const { cloudinary } = require('../config/cloudinary')
 
 exports.createProduct = async (req, res) => {
     try {
-        const { name, description, price, category, stock, image } = req.body;
+        const { name, description, price, category, stock } = req.body;
+
+        const imageUrl = req.file ? req.file.path : 'default-product.png'
 
         const newProduct = new Product({
             name,
@@ -10,7 +13,7 @@ exports.createProduct = async (req, res) => {
             price,
             category,
             stock,
-            image,
+            image : imageUrl,
             createdBy: req.user.id  
         });
 
@@ -92,17 +95,20 @@ exports.updateProduct = async (req, res) => {
 
 exports.deleteProduct = async (req, res) => {
     try {
-        const productId = req.params.id;
-        const product   = await Product.findByIdAndDelete(productId);
+        const product = await Product.findById(req.params.id)
+        if (!product) return res.status(404).json({ message: 'Product not found' })
 
-        if (!product) {
-            return res.status(404).json({ message: 'Product not found' });
+        // Cloudinary se image delete karo
+        if (product.image && product.image !== 'default-product.png') {
+            const publicId = product.image.split('/').pop().split('.')[0]
+            await cloudinary.uploader.destroy(`digishop_products/${publicId}`)
         }
 
-        res.status(200).json({ message: 'Product deleted' });
+        await Product.findByIdAndDelete(req.params.id)
+        res.status(200).json({ message: 'Product deleted' })
 
     } catch (err) {
-        console.log(err);
-        res.status(500).json({ error: 'Internal Server Error' });
+        console.log(err)
+        res.status(500).json({ error: 'Internal Server Error' })
     }
-};
+}

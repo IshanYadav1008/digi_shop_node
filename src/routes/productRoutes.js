@@ -1,20 +1,24 @@
-const express           = require('express');
-const router            = express.Router();
-const productController = require('../controllers/productController');
-const { jwtAuthMiddleware, adminOnly } = require('../middleware/jwtAuth');
+    const express           = require('express');
+    const router            = express.Router();
+    const productController = require('../controllers/productController');
+    const { jwtAuthMiddleware, adminOnly } = require('../middleware/jwtAuth');
 
-const validate          = require('../middleware/validate');
-const productValidator  = require('../middleware/validators/productValidator');
+    const validate          = require('../middleware/validate');
+    const productValidator  = require('../middleware/validators/productValidator');
 
-// Public Routes
-router.get('/'   , productController.getAllProducts);
-router.get('/:id', productController.getProductById);
+    const { upload } = require('../config/cloudinary')
 
-// Admin Only Routes
-router.post('/'     , jwtAuthMiddleware, adminOnly, productValidator,validate, 
-                      productController.createProduct); 
-                      
-router.put('/:id'   , jwtAuthMiddleware, adminOnly, productController.updateProduct);
-router.delete('/:id', jwtAuthMiddleware, adminOnly, productController.deleteProduct);
+    // Public Routes
+    router.get('/'   , productController.getAllProducts);
+    router.get('/:id', productController.getProductById);
 
-module.exports = router;
+    // Admin Only Routes
+    router.post('/'     , jwtAuthMiddleware, adminOnly, upload.single('image'),
+                        productValidator, validate, productController.createProduct); 
+                        
+    router.put('/:id'   , jwtAuthMiddleware, adminOnly, upload.single('image'), 
+                        productController.updateProduct);
+                        
+    router.delete('/:id', jwtAuthMiddleware, adminOnly, productController.deleteProduct);
+
+    module.exports = router;
