@@ -2,6 +2,11 @@ const Product = require('../models/Product');
 const { cloudinary } = require('../config/cloudinary')
 
 exports.createProduct = async (req, res) => {
+    
+    console.log("BODY =", req.body);
+    console.log("FILE =", req.file);
+    console.log("USER =", req.user);
+
     try {
         const { name, description, price, category, stock } = req.body;
 
