@@ -17,8 +17,7 @@
     //                     productValidator, validate, productController.createProduct); 
 
     // productRoutes.js mein temporarily ye karo
-      router.post('/', jwtAuthMiddleware, adminOnly, upload.single('image'), 
-                       productController.createProduct);
+      router.post('/', jwtAuthMiddleware, adminOnly, productController.createProduct);
                         
     router.put('/:id'   , jwtAuthMiddleware, adminOnly, upload.single('image'), 
                         productController.updateProduct);
