@@ -2,11 +2,6 @@ const Product = require('../models/Product');
 const { cloudinary } = require('../config/cloudinary')
 
 exports.createProduct = async (req, res) => {
-    
-    console.log("BODY =", req.body);
-    console.log("FILE =", req.file);
-    console.log("USER =", req.user);
-
     try {
         const { name, description, price, category, stock } = req.body;
 
@@ -26,10 +21,8 @@ exports.createProduct = async (req, res) => {
         res.status(201).json({ message: 'Product created', product: savedProduct });
 
     } catch (err) {
-        console.log('ERROR NAME:', err.name);
-        console.log('ERROR MSG:', err.message);
-        console.log('FULL ERR:', JSON.stringify(err));
-        res.status(500).json({ error: err.message });  // ← message bhi bhejo
+        console.log(err);
+        res.status(500).json({ error: 'Internal Server Error' });
     }
 };
 

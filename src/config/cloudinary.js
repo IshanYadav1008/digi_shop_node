@@ -8,15 +8,10 @@ cloudinary.config({
     api_secret : process.env.CLOUDINARY_API_SECRET
 })
 
-console.log('Cloudinary Config:', {
-    cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-    api_key   : process.env.CLOUDINARY_API_KEY,
-})
-
 const storage = new CloudinaryStorage({
     cloudinary: cloudinary,
     params: {
-        folder        : 'digishop_products',  // Cloudinary mein folder
+        folder        : 'digishop_products',  
         allowed_formats: ['jpg', 'jpeg', 'png', 'webp'],
         transformation : [{ width: 800, height: 800, crop: 'limit' }]
         // ↑ Image automatically resize hogi
