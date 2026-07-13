@@ -21,8 +21,10 @@ exports.createProduct = async (req, res) => {
         res.status(201).json({ message: 'Product created', product: savedProduct });
 
     } catch (err) {
-        console.log(err);
-        res.status(500).json({ error: 'Internal Server Error' });
+        console.log('ERROR NAME:', err.name);
+        console.log('ERROR MSG:', err.message);
+        console.log('FULL ERR:', JSON.stringify(err));
+        res.status(500).json({ error: err.message });  // ← message bhi bhejo
     }
 };
 
