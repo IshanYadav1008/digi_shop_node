@@ -19,6 +19,15 @@ const logRequest = (req, res, next) => {
     next();
   };  
 app.use(express.json());
+app.use(logRequest);
+
+// Root Route
+app.get('/', (req, res) => {
+    res.status(200).json({
+        success: true,
+        message: 'DigiShop Backend API is running 🚀'
+    });
+});
 
 const userRoutes = require('./src/routes/userRoutes');
 app.use('/user', userRoutes);

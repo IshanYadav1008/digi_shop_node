@@ -13,27 +13,8 @@
     router.get('/:id', productController.getProductById);
 
     // Admin Only Routes
-    // router.post('/'     , jwtAuthMiddleware, adminOnly, upload.single('image'),
-    //                     productValidator, validate, productController.createProduct); 
-
-    // productRoutes.js mein temporarily ye karo
-    //   router.post('/', jwtAuthMiddleware, adminOnly, productController.createProduct);
-
-    router.post(
-        '/',
-        jwtAuthMiddleware,
-        adminOnly,
-        (req, res, next) => {
-            upload.single('image')(req, res, (err) => {
-                if (err) {
-                    console.log("MULTER ERROR:", err);
-                    return res.status(500).json(err);
-                }
-                next();
-            });
-        },
-        productController.createProduct
-    );
+    router.post('/'     , jwtAuthMiddleware, adminOnly, upload.single('image'),
+                        productValidator, validate, productController.createProduct); 
                         
     router.put('/:id'   , jwtAuthMiddleware, adminOnly, upload.single('image'), 
                         productController.updateProduct);
