@@ -11,17 +11,18 @@ Coming Soon
 ## 1. Tech Stack
 ----------------
 
-| Technology | Usage                 |
-|------------|-----------------------|
-| Node.js    | Runtime               |
-| Express.js | Framework             |
-| MongoDB    | Database              |
-| Mongoose   | ODM                   |
-| JWT        | Authentication        |
-| Bcrypt     | Password Hashing      |
-| Cloudinary | Image Storage         |
-| Multer     | File Upload           |
-| dotenv     | Environment Variables |
+| Technology       | Usage                 |
+|------------------|-----------------------|
+| Node.js          | Runtime               |
+| Express.js       | Framework             |
+| MongoDB          | Database              |
+| Mongoose         | ODM                   |
+| JWT              | Authentication        |
+| Bcrypt           | Password Hashing      |
+| Cloudinary       | Image Storage         |
+| Multer           | File Upload           |
+| dotenv           | Environment Variables |
+|Express Validator | Input Validation      |
 
 =============================================================================
 
@@ -31,11 +32,20 @@ Coming Soon
 - Role Based Access Control — Admin & User
 - JWT Authentication with protected routes
 - Password hashing with Bcrypt
-- Product management with stock tracking
-- Product image upload using Cloudinary
+- Product management with image upload via Cloudinary
+- Stock management — auto updates on cart actions
 - Cart management with real-time stock updates
 - Order management with status tracking
-- Search and filter products
+- Search and filter products by name, category, price range
+- Input validation with Express Validator
+
+
+🖼️ Image Upload
+---------------
+- Product images are uploaded via Multer and stored on Cloudinary.
+- Supported formats — jpg, jpeg, png, webp
+- Images are auto resized to 800x800px
+- Send image as form-data with key "image"
 
 =============================================================================
 
