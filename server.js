@@ -6,13 +6,27 @@ const cors    = require('cors');
 const db      = require('./src/config/db');
 const PORT    = process.env.PORT || 3000
 
-// app.use(cors({
-//   origin: 'http://localhost:5173'
-// }));
+const allowedOrigins = process.env.FRONTEND_URLS
+  .split(",")
+  .map(origin => origin.trim());
 
 app.use(cors({
-  origin: 'https://digi-shop-react.vercel.app' 
-}))
+  origin: function (origin, callback) {
+
+    // Postman, Thunder Client, curl etc.
+    if (!origin) {
+      return callback(null, true);
+    }
+
+    // Allowed Frontend URLs
+    if (allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+
+    // Block all other origins
+    return callback(new Error("Not allowed by CORS"));
+  }
+}));
 
 const logRequest = (req, res, next) => {
     console.log(`[${new Date().toLocaleString()}] ${req.method} ${req.path}`);
