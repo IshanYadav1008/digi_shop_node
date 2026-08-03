@@ -15,10 +15,10 @@ role-based access control.
 
 # Live Links
 
-| Resource | Link |
-|----------|------|
-| 🌐 Frontend | https://digi-shop-react.vercel.app |
-| 🚀 Backend API | https://digi-shop-node.onrender.com |
+|    Resource            |                       Link                          |
+|------------------------|-----------------------------------------------------|
+| 🌐 Frontend            | https://digi-shop-react.vercel.app                  |
+| 🚀 Backend API         | https://digi-shop-node.onrender.com                 |
 | 💻 Frontend Repository | https://github.com/IshanYadav1008/digishop-frontend |
 
 ---
@@ -104,18 +104,18 @@ role-based access control.
 
 # Tech Stack
 
-| Technology | Purpose |
-|------------|---------|
-| Node.js | Runtime Environment |
-| Express.js | Backend Framework |
-| MongoDB | Database |
-| Mongoose | ODM |
-| JWT | Authentication |
-| Bcrypt | Password Hashing |
-| Cloudinary | Image Storage |
-| Multer | File Upload |
-| Express Validator | Request Validation |
-| dotenv | Environment Variables |
+| Technology        | Purpose               |
+|-------------------|-----------------------|
+| Node.js           | Runtime Environment   |
+| Express.js        | Backend Framework     |
+| MongoDB           | Database              |
+| Mongoose          | ODM                   |
+| JWT               | Authentication        |
+| Bcrypt            | Password Hashing      |
+| Cloudinary        | Image Storage         |
+| Multer            | File Upload           |
+| Express Validator | Request Validation    |
+| dotenv            | Environment Variables |
 
 ---
 
@@ -222,58 +222,58 @@ npm start        # Production
 
 ## Authentication
 
-| Method | Endpoint | Access |
-|--------|----------|--------|
-| POST | /user/signup | Public |
-| POST | /user/login | Public |
-| POST | /user/create-admin | Admin |
+| Method | Endpoint           | Access |
+|--------|--------------------|--------|
+| POST   | /user/signup       | Public |
+| POST   | /user/login        | Public |
+| POST   | /user/create-admin | Admin  |
 
 ---
 
 ## Users
 
-| Method | Endpoint | Access |
-|--------|----------|--------|
-| GET | /user | Admin |
-| GET | /user/profile | User |
-| PUT | /user/:id | User |
-| DELETE | /user/account | User |
-| DELETE | /user/:id | Admin |
+| Method | Endpoint      | Access    |
+|--------|---------------|-----------|
+| GET    | /user         | Admin     |
+| GET    | /user/profile | User      |
+| PUT    | /user/:id     | User      |
+| DELETE | /user/account | User      |
+| DELETE | /user/:id     | Admin     |
 
 ---
 
 ## Products
 
-| Method | Endpoint | Access |
-|--------|----------|--------|
-| GET | /product | Public |
-| GET | /product/:id | Public |
-| POST | /product | Admin |
-| PUT | /product/:id | Admin |
-| DELETE | /product/:id | Admin |
+| Method | Endpoint     | Access |
+|--------|--------------|--------|
+| GET    | /product     | Public |
+| GET    | /product/:id | Public |
+| POST   | /product     | Admin  |
+| PUT    | /product/:id | Admin  |
+| DELETE | /product/:id | Admin  |
 
 ---
 
 ## Cart
 
-| Method | Endpoint | Access |
-|--------|----------|--------|
-| GET | /cart | User |
-| POST | /cart | User |
-| PUT | /cart/:id | User |
-| DELETE | /cart/:id | User |
+| Method | Endpoint  | Access |
+|--------|-----------|--------|
+| GET    | /cart     | User   |
+| POST   | /cart     | User   |
+| PUT    | /cart/:id | User   |
+| DELETE | /cart/:id | User   |
 
 ---
 
 ## Orders
 
-| Method | Endpoint | Access |
-|--------|----------|--------|
-| POST | /order | User |
-| GET | /order/my-orders | User |
-| PUT | /order/cancel/:id | User |
-| GET | /order | Admin |
-| PUT | /order/status/:id | Admin |
+| Method | Endpoint          | Access      |
+|--------|-------------------|-------------|
+| POST   | /order            | User        |
+| GET    | /order/my-orders  | User        |
+| PUT    | /order/cancel/:id | User        |
+| GET    | /order            | Admin       |
+| PUT    | /order/status/:id | Admin       |
 
 ---
 
