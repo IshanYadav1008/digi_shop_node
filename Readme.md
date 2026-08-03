@@ -19,7 +19,7 @@ role-based access control.
 |------------------------|-----------------------------------------------------|
 | 🌐 Frontend            | https://digi-shop-react.vercel.app                  |
 | 🚀 Backend API         | https://digi-shop-node.onrender.com                 |
-| 💻 Frontend Repository | https://github.com/IshanYadav1008/digishop-frontend |
+| 💻 Frontend Repository | https://github.com/IshanYadav1008/digi_shop_react   |
 
 ---
 
@@ -166,7 +166,7 @@ src
 
 ```bash
 # Clone repository
-git clone https://github.com/IshanYadav1008/digishop-backend.git
+git clone https://github.com/IshanYadav1008/digi_shop_node.git
 
 # Navigate to project
 cd digishop-backend
