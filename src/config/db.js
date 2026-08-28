@@ -1,25 +1,23 @@
-const mongoose = require('mongoose'); 
+const mongoose = require("mongoose");
 
-// Connection for local MongoDB Server
-// const mongoURL = process.env.MONGODB_URL
+const mongoURL = process.env.MONGODB_URL;
 
-// Connection for Remote MongoDB Atlas Server
-const mongoURL = process.env.MONGODB_URL
+const connectDB = async () => {
+  try {
+    await mongoose.connect(mongoURL);
+    console.log("✅ Connected to MongoDB Server");
+  } catch (err) {
+    console.error("❌ MongoDB Connection Error:", err.message);
+    process.exit(1);
+  }
+};
 
-mongoose.connect(mongoURL);
+mongoose.connection.on("disconnected", () => {
+  console.log("⚠️ MongoDB Disconnected");
+});
 
-const db = mongoose.connection;  
+mongoose.connection.on("reconnected", () => {
+  console.log("✅ MongoDB Reconnected");
+});
 
-db.on('connected', () => {                      
-    console.log('Connected to MongoDB Server')
-})
-
-db.on('error', (err) => {                           
-    console.log('MongoDB Connection Error', err)
-})
-
-db.on('disconnected', () => {                   
-    console.log('MongoDB Dis-Connected')
-})
-
-module.exports = db;
+module.exports = connectDB;
