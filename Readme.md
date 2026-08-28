@@ -1,58 +1,196 @@
-# DigiShop — Backend API
+# DigiShop Backend
 
-A full-featured REST API for an e-commerce application built with 
-Node.js, Express, and MongoDB.
+A production-ready REST API for an e-commerce platform built with **Node.js**, 
+**Express.js**, and **MongoDB**. The backend provides secure authentication, 
+product management, cart management, order processing, image uploads, and 
+role-based access control.
 
-=============================================================================
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Express.js](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
+![JWT](https://img.shields.io/badge/JWT-black?style=for-the-badge&logo=jsonwebtokens)
+![Cloudinary](https://img.shields.io/badge/Cloudinary-3448C5?style=for-the-badge&logo=cloudinary&logoColor=white)
 
-## 🚀 Live URL
-Coming Soon
+---
 
-## 1. Tech Stack
-----------------
+# Live Links
 
-| Technology       | Usage                 |
-|------------------|-----------------------|
-| Node.js          | Runtime               |
-| Express.js       | Framework             |
-| MongoDB          | Database              |
-| Mongoose         | ODM                   |
-| JWT              | Authentication        |
-| Bcrypt           | Password Hashing      |
-| Cloudinary       | Image Storage         |
-| Multer           | File Upload           |
-| dotenv           | Environment Variables |
-|Express Validator | Input Validation      |
+|    Resource            |                       Link                          |
+|------------------------|-----------------------------------------------------|
+| 🌐 Frontend            | https://digi-shop-react.vercel.app                  |
+| 🚀 Backend API         | https://digi-shop-node.onrender.com                 |
+| 💻 Frontend Repository | https://github.com/IshanYadav1008/digi_shop_react   |
 
-=============================================================================
+---
 
-## 2. Features
---------------
+## System Architecture
 
-- Role Based Access Control — Admin & User
-- JWT Authentication with protected routes
-- Password hashing with Bcrypt
-- Product management with image upload via Cloudinary
-- Stock management — auto updates on cart actions
-- Cart management with real-time stock updates
-- Order management with status tracking
-- Search and filter products by name, category, price range
-- Input validation with Express Validator
+                                    DigiShop Architecture
 
+                                         👤 User
+                                            │
+                                            │ HTTPS
+                                            ▼
+                    ┌──────────────────────────────────────────┐
+                    │      React Frontend (Vercel)             │
+                    │------------------------------------------│
+                    │ • React.js                              │
+                    │ • React Router                          │
+                    │ • Axios                                 │
+                    │ • Local Storage (JWT Token)             │
+                    └──────────────────────────────────────────┘
+                                            │
+                                    REST API Calls
+                                            │
+                                            ▼
+                ┌────────────────────────────────────────────────────┐
+                │         Node.js + Express.js Backend               │
+                │----------------------------------------------------│
+                │ • JWT Authentication                               │
+                │ • User Management                                  │
+                │ • Product Management                               │
+                │ • Cart Management                                  │
+                │ • Order Management                                 │
+                │ • Role-Based Authorization                         │
+                │ • Express Validator                                │
+                └────────────────────────────────────────────────────┘
+                   │                  │                    │
+                   │                  │                    │
+                   ▼                  ▼                    ▼
+        ┌────────────────┐  ┌────────────────┐  ┌────────────────┐
+        │ MongoDB Atlas  │  │ Cloudinary     │  │ Razorpay API   │
+        │----------------│  │----------------│  │----------------│
+        │ Users          │  │ Product Images │  │ Payment Create │
+        │ Products       │  │ Image Storage  │  │ Verify Payment │
+        │ Cart           │  └────────────────┘  └────────────────┘
+        │ Orders         │
+        └────────────────┘
 
-🖼️ Image Upload
----------------
-- Product images are uploaded via Multer and stored on Cloudinary.
-- Supported formats — jpg, jpeg, png, webp
-- Images are auto resized to 800x800px
-- Send image as form-data with key "image"
+---
 
-=============================================================================
+# Features
 
-## 3. Environment Variables
----------------------------
+### Authentication
+
+- User Registration & Login
+- JWT Authentication
+- Role-Based Authorization (Admin & User)
+- Password Hashing using Bcrypt
+
+### Product Management
+
+- Product CRUD Operations
+- Cloudinary Image Upload
+- Product Search
+- Category Filtering
+- Price Filtering
+- Stock Management
+
+### Cart & Orders
+
+- Cart Management
+- Real-time Stock Updates
+- Order Placement
+- Order Status Tracking
+
+### Security
+
+- Express Validator
+- Protected Routes
+- Environment Variables
+- Password Encryption
+
+---
+
+# Tech Stack
+
+| Technology        | Purpose               |
+|-------------------|-----------------------|
+| Node.js           | Runtime Environment   |
+| Express.js        | Backend Framework     |
+| MongoDB           | Database              |
+| Mongoose          | ODM                   |
+| JWT               | Authentication        |
+| Bcrypt            | Password Hashing      |
+| Cloudinary        | Image Storage         |
+| Multer            | File Upload           |
+| Express Validator | Request Validation    |
+| dotenv            | Environment Variables |
+
+---
+
+# Project Structure
+
+```
+src
+│
+├── config
+│   ├── db.js
+│   └── cloudinary.js
+│
+├── controllers
+│   ├── userController.js
+│   ├── productController.js
+│   ├── cartController.js
+│   └── orderController.js
+│
+├── middleware
+│   ├── jwtAuth.js
+│   ├── errorHandler.js
+│   ├── validate.js
+│   └── validators
+│       └── productValidator.js
+│
+├── models
+│   ├── User.js
+│   ├── Product.js
+│   ├── Cart.js
+│   └── Order.js
+│
+├── routes
+│   ├── userRoutes.js
+│   ├── productRoutes.js
+│   ├── cartRoutes.js
+│   └── orderRoutes.js
+│
+├── scripts
+│   └── seedAdmin.js
+│
+└── utils
+    └── generateToken.js
+```
+
+---
+
+# Installation
+
+```bash
+# Clone repository
+git clone https://github.com/IshanYadav1008/digi_shop_node.git
+
+# Navigate to project
+cd digishop-backend
+
+# Install dependencies
+npm install
+
+# Create .env file
+
+# Start development server
+npm run dev
+```
+
+---
+
+# Environment Variables
+
+Create a `.env` file.
+
+```env
 PORT=3000
-MONGODB_URL_LOCAL=your_mongodb_url
+
+MONGODB_URL=your_mongodb_connection_string
+
 JWT_SECRET=your_jwt_secret
 
 CLOUDINARY_CLOUD_NAME=your_cloud_name
@@ -60,205 +198,109 @@ CLOUDINARY_CLOUD_NAME=your_cloud_name
 CLOUDINARY_API_KEY=your_api_key
 
 CLOUDINARY_API_SECRET=your_api_secret
+```
 
-# Seed first admin
+Seed Admin
+
+```bash
 node src/scripts/seedAdmin.js
+```
 
-# Start server
-npm run dev
+---
 
-=============================================================================
+# Scripts
 
-## 4. Add "API Documentation"
------------------------------
-## 📖 API Documentation
+```bash
+npm run dev      # Development
 
-. All API endpoints return JSON responses.
+npm start        # Production
+```
 
-. Authentication is handled using JWT tokens.
+---
 
-. Protected routes require: Authorization: Bearer <JWT_TOKEN>
+# API Endpoints
 
-=============================================================================
+## Authentication
 
-## 5. Add "Error Handling"
---------------------------
-## ⚠️ Error Handling
+| Method | Endpoint           | Access |
+|--------|--------------------|--------|
+| POST   | /user/signup       | Public |
+| POST   | /user/login        | Public |
+| POST   | /user/create-admin | Admin  |
 
-Standard HTTP status codes are used.
+---
 
-- 200 — Success
-- 201 — Resource Created
-- 400 — Bad Request
-- 401 — Unauthorized
-- 403 — Forbidden
-- 404 — Not Found
-- 500 — Internal Server Error
+## Users
 
-=============================================================================
+| Method | Endpoint      | Access    |
+|--------|---------------|-----------|
+| GET    | /user         | Admin     |
+| GET    | /user/profile | User      |
+| PUT    | /user/:id     | User      |
+| DELETE | /user/account | User      |
+| DELETE | /user/:id     | Admin     |
 
-## 6. Security
---------------
-- Passwords hashed using Bcrypt
+---
+
+## Products
+
+| Method | Endpoint     | Access |
+|--------|--------------|--------|
+| GET    | /product     | Public |
+| GET    | /product/:id | Public |
+| POST   | /product     | Admin  |
+| PUT    | /product/:id | Admin  |
+| DELETE | /product/:id | Admin  |
+
+---
+
+## Cart
+
+| Method | Endpoint  | Access |
+|--------|-----------|--------|
+| GET    | /cart     | User   |
+| POST   | /cart     | User   |
+| PUT    | /cart/:id | User   |
+| DELETE | /cart/:id | User   |
+
+---
+
+## Orders
+
+| Method | Endpoint          | Access      |
+|--------|-------------------|-------------|
+| POST   | /order            | User        |
+| GET    | /order/my-orders  | User        |
+| PUT    | /order/cancel/:id | User        |
+| GET    | /order            | Admin       |
+| PUT    | /order/status/:id | Admin       |
+
+---
+
+# Security
+
 - JWT Authentication
+- Role-Based Authorization
+- Password Hashing with Bcrypt
 - Protected Routes
-- Role Based Authorization
+- Request Validation using Express Validator
 - Environment Variables using dotenv
 
-=============================================================================
+---
 
-## 7. Add "Future Improvements"
--------------------------------
-## 🚀 Future Improvements
+# Future Improvements
 
 - Product Reviews
 - Wishlist
-- Payment Gateway Integration
 - Email Notifications
-- Order Invoice
+- Order Invoice Generation
 - Docker Support
 
-=============================================================================
+---
 
-## 8. Setup & Installation
---------------------------
-# Clone the repository
-git clone https://github.com/IshanYadav1008/digi_shop_node.git
+# Author
 
-# Go to project folder
-cd digi_shop_node
+**Ishan Yadav**
 
-# Install dependencies
-npm install
-
-# Create .env file
-touch .env
-
-=============================================================================
-
-## 9. Add Scripts Section
--------------------------
-npm run dev      # Start development server
-
-npm start        # Start production server
-
-npm test         # Run tests (if available)
-
-=============================================================================
-
-## 10. Project Structure
------------------------
-src/
-├── config/
-|   └── cloudinary.js
-│   └── db.js
-|   
-├── controllers/
-│   ├── userController.js
-│   ├── productController.js
-│   ├── cartController.js
-│   └── orderController.js
-|
-├── middleware/
-|   ── validators/
-|      └── productValidator.js
-|   └── errorHandler.js
-│   └── jwtAuth.js
-|   └── validate.js
-|
-├── models/
-│   ├── User.js
-│   ├── Product.js
-│   ├── Cart.js
-│   └── Order.js
-|
-├── routes/
-│   ├── userRoutes.js
-│   ├── productRoutes.js
-│   ├── cartRoutes.js
-│   └── orderRoutes.js
-|
-└── scripts/
-|   └── seedAdmin.js
-|
-└── utils/
-    └── generateToken.js
-
-=============================================================================
-
-## 11. API Endpoints
--------------------
-
-### Auth Routes
-
-| Method | Endpoint           | Access | Description       |
-|--------|--------------------|--------|-------------------|
-| POST   | /user/signup       | Public | Register new user |
-| POST   | /user/login        | Public | Login user        |
-| POST   | /user/create-admin | Admin  | Create new admin  |
-
-### User Routes
-
-| Method | Endpoint        | Access | Description          |
-|--------|-----------------|--------|----------------------|
-| GET    | /user           | Admin  | Get all users        |
-| GET    | /user/profile   | User   | Get own profile      |
-| PUT    | /user/:id       | User   | Update profile       |
-| DELETE | /user/account   | User   | Delete own account   |
-| DELETE | /user/:id       | Admin  | Delete any user      |
-
-### Product Routes
-
-| Method | Endpoint      | Access | Description       |
-|--------|---------------|--------|-------------------|
-| GET    | /product      | Public | Get all products  |
-| GET    | /product/:id  | Public | Get single product|
-| POST   | /product      | Admin  | Create product    |
-| PUT    | /product/:id  | Admin  | Update product    |
-| DELETE | /product/:id  | Admin  | Delete product    |
-
-### Cart Routes
-
-| Method | Endpoint   | Access | Description        |
-|--------|------------|--------|--------------------|
-| GET    | /cart      | User   | Get cart           |
-| POST   | /cart      | User   | Add to cart        |
-| PUT    | /cart/:id  | User   | Update quantity    |
-| DELETE | /cart/:id  | User   | Remove from cart   |
-
-### Order Routes
-
-| Method | Endpoint              | Access | Description         |
-|--------|-----------------------|--------|---------------------|
-| POST   | /order                | User   | Place order         |
-| GET    | /order/my-orders      | User   | Get own orders      |
-| PUT    | /order/cancel/:id     | User   | Cancel order        |
-| GET    | /order                | Admin  | Get all orders      |
-| PUT    | /order/status/:id     | Admin  | Update order status |
-
-## 🔑 Authentication
---------------------
-Protected routes require a JWT token in the Authorization header.
-
-Authorization: Bearer <your_jwt_token>
-
-=============================================================================
-
-## 12. Add Live Demo Section
-----------------------------
-
-## 🌐 Live Demo
-
-Backend
--------
-## 🌐 Live API: 
-https://digi-shop-node.onrender.com
-
-## 🌍 Live Frontend
-https://digi-shop-react.vercel.app
-
-## 🖥️ Frontend Repository
-https://github.com/IshanYadav1008/digi_shop_react
-
-
-## 👤 Author: Ishan Yadav
+- GitHub: https://github.com/IshanYadav1008
+- LinkedIn: https://www.linkedin.com/in/ishan-yadav-969b15120
